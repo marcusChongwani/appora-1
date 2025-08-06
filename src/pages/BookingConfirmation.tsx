@@ -28,11 +28,16 @@ export default function BookingConfirmation() {
   const handleConfirmBooking = () => {
     // Check if payment is required (not pay at venue)
     const paymentMethod = getPaymentMethodById(state.selectedPaymentMethodId || "");
+    console.log("Selected payment method ID:", state.selectedPaymentMethodId);
+    console.log("Found payment method:", paymentMethod);
     const requiresPayment = paymentMethod && paymentMethod.type !== 'pay_at_venue';
+    console.log("Requires payment:", requiresPayment);
     
     if (requiresPayment) {
+      console.log("Navigating to payment page");
       navigate('/booking/payment');
     } else {
+      console.log("Navigating directly to success (pay at venue)");
       // For pay at venue, book directly
       toast({
         title: "Booking confirmed!",
