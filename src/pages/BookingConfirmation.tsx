@@ -3,9 +3,11 @@ import { ArrowLeft, X, Plus, CreditCard } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useBooking } from "@/contexts/BookingContext";
 import { businessConfig, getPaymentMethodById, calculatePaymentAmount, getPaymentDescription } from "@/data/businessConfig";
+import { useToast } from "@/hooks/use-toast";
 
 export default function BookingConfirmation() {
   const navigate = useNavigate();
+  const { toast } = useToast();
   const { state, getTotalPrice, getTotalDuration, getTotalServices, resetBooking } = useBooking();
   
   const totalAmount = getTotalPrice();
@@ -31,10 +33,19 @@ export default function BookingConfirmation() {
     if (requiresPayment) {
       navigate('/booking/payment');
     } else {
-      console.log("Booking confirmed!");
+      // For pay at venue, book directly
+      toast({
+        title: "Booking confirmed!",
+        description: "Your appointment has been successfully booked.",
+      });
+      resetBooking();
       navigate('/booking/success');
     }
   };
+
+  // Determine button text based on payment method
+  const requiresPayment = selectedPaymentMethod && selectedPaymentMethod.type !== 'pay_at_venue';
+  const buttonText = requiresPayment ? 'Pay & Confirm' : 'Confirm';
 
   return (
     <div className=" bg-background pb-24">
@@ -180,7 +191,7 @@ export default function BookingConfirmation() {
             size="lg"
             className="bg-foreground text-background hover:bg-foreground/90 px-8"
           >
-            Confirm
+            {buttonText}
           </Button>
         </div>
       </div>

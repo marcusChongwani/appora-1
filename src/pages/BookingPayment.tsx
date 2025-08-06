@@ -46,6 +46,7 @@ export default function BookingPayment() {
           title: "Payment successful!",
           description: "Your booking has been confirmed.",
         });
+        // Don't reset booking state here - let success page handle it
         navigate('/booking/success');
       } else {
         throw new Error("Payment failed");
