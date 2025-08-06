@@ -18,6 +18,7 @@ import BookingSuccess from "./pages/BookingSuccess";
 import Appointments from "./pages/Appointments";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
+import BookingPayment from "./pages/BookingPayment";
 
 const queryClient = new QueryClient();
 
@@ -53,7 +54,8 @@ const App = () => {
           <Route path="/booking/services" element={<BookingServices />} />
           <Route path="/booking/guests" element={<BookingGuests />} />
           <Route path="/booking/datetime" element={<BookingDateTime />} />
-          <Route path="/booking/confirmation" element={<BookingConfirmation />} />
+           <Route path="/booking/confirmation" element={<BookingConfirmation />} />
+           <Route path="/booking/payment" element={<BookingPayment />} />
           <Route path="/booking/success" element={<BookingSuccess />} />
           <Route path="/appointments" element={<Appointments />} />
           <Route path="/profile" element={<Profile />} />

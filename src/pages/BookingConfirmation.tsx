@@ -24,11 +24,16 @@ export default function BookingConfirmation() {
   };
 
   const handleConfirmBooking = () => {
-    // Handle booking confirmation
-    console.log("Booking confirmed!");
-    // Clear the booking state from localStorage on successful booking
-    resetBooking();
-    navigate('/booking/success');
+    // Check if payment is required (not pay at venue)
+    const paymentMethod = getPaymentMethodById(state.selectedPaymentMethodId || "");
+    const requiresPayment = paymentMethod && paymentMethod.type !== 'pay_at_venue';
+    
+    if (requiresPayment) {
+      navigate('/booking/payment');
+    } else {
+      console.log("Booking confirmed!");
+      navigate('/booking/success');
+    }
   };
 
   return (
