@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, X, Plus, CreditCard } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useBooking } from "@/contexts/BookingContext";
 import { businessConfig, getPaymentMethodById, calculatePaymentAmount, getPaymentDescription } from "@/data/businessConfig";
 import { useToast } from "@/hooks/use-toast";
@@ -26,26 +26,12 @@ export default function BookingConfirmation() {
   };
 
   const handleConfirmBooking = () => {
-    // Check if payment is required (not pay at venue)
-    const paymentMethod = getPaymentMethodById(state.selectedPaymentMethodId || "");
-    console.log("Selected payment method ID:", state.selectedPaymentMethodId);
-    console.log("Found payment method:", paymentMethod);
-    const requiresPayment = paymentMethod && paymentMethod.type !== 'pay_at_venue';
-    console.log("Requires payment:", requiresPayment);
-    
-    if (requiresPayment) {
-      console.log("Navigating to payment page");
-      navigate('/booking/payment');
-    } else {
-      console.log("Navigating directly to success (pay at venue)");
-      // For pay at venue, book directly
-      toast({
-        title: "Booking confirmed!",
-        description: "Your appointment has been successfully booked.",
-      });
-      resetBooking();
-      navigate('/booking/success');
-    }
+    // For pay at venue, book directly
+    toast({
+      title: "Booking confirmed!",
+      description: "Your appointment has been successfully booked.",
+    });
+    navigate('/booking/success');
   };
 
   // Determine button text based on payment method
@@ -191,13 +177,23 @@ export default function BookingConfirmation() {
             <p className="text-lg font-semibold text-foreground">ZMK {getTotalPrice()}</p>
             <p className="text-sm text-muted-foreground">{getTotalServices()} service{getTotalServices() !== 1 ? 's' : ''} • {Math.floor(getTotalDuration() / 60)} hrs, {getTotalDuration() % 60} mins</p>
           </div>
-          <Button 
-            onClick={handleConfirmBooking}
-            size="lg"
-            className="bg-foreground text-background hover:bg-foreground/90 px-8"
-          >
-            {buttonText}
-          </Button>
+          {requiresPayment ? (
+            <Button 
+              asChild
+              size="lg"
+              className="bg-foreground text-background hover:bg-foreground/90 px-8"
+            >
+              <Link to="/booking/payment">{buttonText}</Link>
+            </Button>
+          ) : (
+            <Button 
+              onClick={handleConfirmBooking}
+              size="lg"
+              className="bg-foreground text-background hover:bg-foreground/90 px-8"
+            >
+              {buttonText}
+            </Button>
+          )}
         </div>
       </div>
     </div>
