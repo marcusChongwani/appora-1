@@ -15,8 +15,15 @@ export default function Appointments() {
   // Load bookings from localStorage
   useEffect(() => {
     const loadBookings = () => {
-      setUpcomingBookings(getUpcomingBookings());
-      setPastBookings(getPastBookings());
+      console.log('Loading bookings from localStorage...');
+      const upcoming = getUpcomingBookings();
+      const past = getPastBookings();
+      console.log('Upcoming bookings:', upcoming);
+      console.log('Past bookings:', past);
+      console.log('Raw localStorage data:', localStorage.getItem('lovable_bookings'));
+      
+      setUpcomingBookings(upcoming);
+      setPastBookings(past);
     };
 
     loadBookings();

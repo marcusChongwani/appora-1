@@ -22,8 +22,15 @@ export default function BookingSuccess() {
 
   // Save booking to localStorage and clear booking state when component mounts
   useEffect(() => {
+    console.log('BookingSuccess mounted with state:', state);
+    console.log('Guests:', state.guests);
+    console.log('Selected date:', state.selectedDate);
+    console.log('Selected time:', state.selectedTime);
+    
     // Only save and reset if we have booking data, to avoid issues on direct navigation
     if (state.guests.length > 0 && state.guests[0].services.length > 0 && state.selectedDate && state.selectedTime) {
+      console.log('Saving booking to localStorage...');
+      
       // Create booking object
       const booking: StoredBooking = {
         id: `booking_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
@@ -48,15 +55,25 @@ export default function BookingSuccess() {
         createdAt: new Date().toISOString()
       };
       
+      console.log('Booking object created:', booking);
+      
       // Save booking to localStorage
       saveBooking(booking);
+      console.log('Booking saved to localStorage');
+      
+      // Check what's in localStorage after saving
+      const savedBookings = localStorage.getItem('lovable_bookings');
+      console.log('All bookings in localStorage after save:', savedBookings);
       
       // Clear booking state after a short delay
       const timer = setTimeout(() => {
+        console.log('Clearing booking state...');
         resetBooking();
-      }, 2000);
+      }, 3000); // Increased delay to give more time to debug
       
       return () => clearTimeout(timer);
+    } else {
+      console.log('Not saving booking - missing required data');
     }
   }, [resetBooking, state, selectedPaymentMethod, getTotalDuration, getTotalPrice, paymentAmount, totalAmount]);
 
