@@ -5,27 +5,11 @@ import { CheckCircle, Calendar, Clock, MapPin, Phone, Mail } from "lucide-react"
 import { useNavigate } from "react-router-dom";
 import { useBooking } from "@/contexts/BookingContext";
 import { businessConfig, getPaymentMethodById, calculatePaymentAmount } from "@/data/businessConfig";
+import { saveBooking, type StoredBooking } from "@/utils/bookingStorage";
 
 export default function BookingSuccess() {
   const navigate = useNavigate();
   const { state, resetBooking, getTotalPrice, getTotalDuration, getTotalServices } = useBooking();
-
-  // Clear booking state when component mounts (successful booking)
-  useEffect(() => {
-    // Only reset if we have booking data, to avoid clearing on direct navigation
-    if (state.guests.length > 0 && state.guests[0].services.length > 0) {
-      const timer = setTimeout(() => {
-        resetBooking();
-      }, 2000); // Small delay to show success state with booking details
-      
-      return () => clearTimeout(timer);
-    }
-  }, [resetBooking, state.guests]);
-
-  const handleBackToHome = () => {
-    resetBooking(); // Ensure state is cleared
-    navigate('/');
-  };
 
   const selectedPaymentMethod = state.selectedPaymentMethodId 
     ? getPaymentMethodById(state.selectedPaymentMethodId)
@@ -35,6 +19,52 @@ export default function BookingSuccess() {
   const paymentAmount = selectedPaymentMethod 
     ? calculatePaymentAmount(totalAmount, selectedPaymentMethod)
     : 0;
+
+  // Save booking to localStorage and clear booking state when component mounts
+  useEffect(() => {
+    // Only save and reset if we have booking data, to avoid issues on direct navigation
+    if (state.guests.length > 0 && state.guests[0].services.length > 0 && state.selectedDate && state.selectedTime) {
+      // Create booking object
+      const booking: StoredBooking = {
+        id: `booking_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        businessName: businessConfig.name,
+        businessImage: businessConfig.photos[0]?.url || "/lovable-uploads/b7ca91c6-9179-4f11-b0d0-ebb16958a58d.png",
+        businessAddress: businessConfig.address,
+        businessPhone: businessConfig.phone,
+        date: state.selectedDate.toISOString().split('T')[0], // YYYY-MM-DD
+        time: state.selectedTime,
+        duration: getTotalDuration(),
+        totalPrice: getTotalPrice(),
+        services: state.guests.flatMap(guest => guest.services),
+        guests: state.guests.map(guest => ({ id: guest.id, name: guest.name })),
+        paymentMethod: {
+          id: selectedPaymentMethod?.id || 'pay_at_venue',
+          name: selectedPaymentMethod?.name || 'Pay at venue',
+          type: selectedPaymentMethod?.type || 'pay_at_venue'
+        },
+        paidAmount: paymentAmount,
+        remainingAmount: totalAmount - paymentAmount,
+        status: 'upcoming',
+        createdAt: new Date().toISOString()
+      };
+      
+      // Save booking to localStorage
+      saveBooking(booking);
+      
+      // Clear booking state after a short delay
+      const timer = setTimeout(() => {
+        resetBooking();
+      }, 2000);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [resetBooking, state, selectedPaymentMethod, getTotalDuration, getTotalPrice, paymentAmount, totalAmount]);
+
+  const handleBackToHome = () => {
+    resetBooking(); // Ensure state is cleared
+    navigate('/');
+  };
+
 
   return (
     <div className="min-h-screen bg-background">
