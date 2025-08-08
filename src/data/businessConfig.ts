@@ -262,7 +262,7 @@ export const businessConfig: BusinessConfig = {
       name: "Pay at Venue",
       description: "Pay when you arrive for your appointment",
       currency: "ZMW",
-      isDefault: true
+      isDefault: false
     },
     {
       id: "deposit_100",
@@ -279,7 +279,7 @@ export const businessConfig: BusinessConfig = {
       description: "Pay 50% now, remaining balance at venue",
       percentage: 50,
       currency: "ZMW",
-      isDefault: false
+      isDefault: true
     },
     {
       id: "full_payment",

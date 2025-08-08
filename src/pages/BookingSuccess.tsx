@@ -128,17 +128,7 @@ export default function BookingSuccess() {
 
         {/* Action Items */}
         <div className="space-y-4">
-          <Card className="p-4">
-            <div className="flex items-center space-x-4">
-              <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                <Calendar className="w-5 h-5 text-primary" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-medium text-foreground">Add to calendar</h3>
-                <p className="text-sm text-muted-foreground">Set yourself a reminder</p>
-              </div>
-            </div>
-          </Card>
+         
 
           <Card className="p-4">
             <div className="flex items-center space-x-4">

@@ -355,7 +355,7 @@ export default function BookingServices() {
 
       {/* Continue Footer */}
       {summary && createPortal(
-        <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-glass border-t border-border p-4 z-[9999]">
+        <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-glass border-t border-border p-4 z-[1]">
           <div className="flex items-center justify-between gap-4 max-w-md mx-auto">
             <div>
               <p className="text-sm font-medium text-foreground">

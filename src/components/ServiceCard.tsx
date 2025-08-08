@@ -19,6 +19,7 @@ interface ServiceCardProps {
   isSelected?: boolean;
   onToggle?: () => void;
   onBook?: () => void;
+  isBusinessDetailsPage?: boolean;
 }
 
 export const ServiceCard = ({
@@ -28,7 +29,8 @@ export const ServiceCard = ({
   description,
   isSelected,
   onToggle,
-  onBook
+  onBook,
+  isBusinessDetailsPage = false
 }: ServiceCardProps) => {
   const [showDrawer, setShowDrawer] = useState(false);
 
@@ -43,11 +45,25 @@ export const ServiceCard = ({
     setShowDrawer(true);
   };
 
+  const handleCardClick = () => {
+    if (isBusinessDetailsPage) {
+      // On BusinessDetails page, navigate to booking options
+      if (onBook) {
+        onBook();
+      }
+    } else {
+      // On other pages, use the normal toggle behavior
+      if (onToggle) {
+        onToggle();
+      }
+    }
+  };
+
   return (
     <>
       <div 
         className="relative bg-card border border-border rounded-xl p-4 transition-all hover:shadow-sm cursor-pointer h-[140px] flex flex-col"
-        onClick={onToggle}
+        onClick={handleCardClick}
       >
         {/* Info button */}
         <button 
@@ -71,8 +87,8 @@ export const ServiceCard = ({
           </p>
         </div>
 
-        {/* Selection indicator */}
-        {onToggle && (
+        {/* Selection indicator - show on BusinessDetails page or when onToggle is provided */}
+        {(isBusinessDetailsPage || onToggle) && (
           <div className={`absolute bottom-3 right-3 w-5 h-5 rounded-full border-2 transition-all ${
             isSelected 
               ? 'bg-foreground border-foreground' 
@@ -110,21 +126,7 @@ export const ServiceCard = ({
           </div>
 
           <DrawerFooter>
-            {onBook ? (
-              <Button 
-                onClick={handleBook} 
-                className="w-full bg-foreground text-background hover:bg-foreground/90"
-              >
-                Book Now
-              </Button>
-            ) : (
-              <Link 
-                to="/booking/options"
-                className="inline-flex items-center justify-center w-full rounded-lg text-sm font-medium h-10 bg-foreground text-background hover:bg-foreground/90 transition-colors"
-              >
-                Book Now
-              </Link>
-            )}
+            
             <Button 
               variant="outline" 
               onClick={() => setShowDrawer(false)}

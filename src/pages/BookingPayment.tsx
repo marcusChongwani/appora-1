@@ -84,7 +84,7 @@ export default function BookingPayment() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="flex items-center gap-4 p-4 border-b border-border/50">
+      <div className="flex items-center gap-4 p-4 ">
         <Button
           variant="ghost"
           size="sm"
@@ -126,15 +126,12 @@ export default function BookingPayment() {
             <Card 
               className={`p-4 cursor-pointer transition-all ${
                 selectedProvider === 'mtn' 
-                  ? 'ring-2 ring-primary border-primary bg-primary/5' 
+                  ? 'ring-2 ring-yellow-400 border-yellow-400 bg-primary/5' 
                   : 'border-border/50 hover:border-border'
               }`}
               onClick={() => setSelectedProvider('mtn')}
             >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-yellow-500 rounded flex items-center justify-center">
-                  <Smartphone className="h-4 w-4 text-white" />
-                </div>
+              <div className="text-center">
                 <span className="font-medium">MTN Mobile Money</span>
               </div>
             </Card>
@@ -142,16 +139,13 @@ export default function BookingPayment() {
             <Card 
               className={`p-4 cursor-pointer transition-all ${
                 selectedProvider === 'airtel' 
-                  ? 'ring-2 ring-primary border-primary bg-primary/5' 
+                  ? 'ring-2 ring-red-500 border-red-600 bg-primary/5' 
                   : 'border-border/50 hover:border-border'
               }`}
               onClick={() => setSelectedProvider('airtel')}
             >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-red-500 rounded flex items-center justify-center">
-                  <Smartphone className="h-4 w-4 text-white" />
-                </div>
-                <span className="font-medium">Airtel Money</span>
+              <div className="text-center">
+                <span className="font-medium text-center">Airtel Money</span>
               </div>
             </Card>
           </div>

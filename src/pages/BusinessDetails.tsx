@@ -61,6 +61,7 @@ export default function BusinessDetails() {
         <ServiceSection 
           serviceCategories={businessConfig.serviceCategories} 
           onServiceSelect={handleBookService}
+          isBusinessDetailsPage={true}
         />
 
         <OpeningHours hours={businessConfig.openingHours} />
