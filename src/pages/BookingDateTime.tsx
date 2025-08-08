@@ -4,6 +4,7 @@ import { ArrowLeft, X, Calendar as CalendarIcon } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { format, addDays, isAfter, isToday } from "date-fns";
 import { useBooking } from "@/contexts/BookingContext";
+import { useAuth } from "@/contexts/AuthContext";
 
 const timeSlots = [
   "9:00 am",
@@ -23,6 +24,7 @@ const timeSlots = [
 export default function BookingDateTime() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { isAuthenticated, setShowAuthDrawer } = useAuth();
   const { 
     state, 
     resetBooking, 
@@ -53,6 +55,10 @@ export default function BookingDateTime() {
   };
 
   const handleContinue = () => {
+    if (!isAuthenticated) {
+      setShowAuthDrawer(true);
+      return;
+    }
     navigate('/booking/confirmation');
   };
 

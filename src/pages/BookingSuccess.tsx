@@ -4,11 +4,13 @@ import { Card } from "@/components/ui/card";
 import { CheckCircle, Calendar, Clock, MapPin, Phone, Mail } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useBooking } from "@/contexts/BookingContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { businessConfig, getPaymentMethodById, calculatePaymentAmount } from "@/data/businessConfig";
 import { saveBooking, type StoredBooking } from "@/utils/bookingStorage";
 
 export default function BookingSuccess() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { state, resetBooking, getTotalPrice, getTotalDuration, getTotalServices } = useBooking();
 
   const selectedPaymentMethod = state.selectedPaymentMethodId 
@@ -34,6 +36,9 @@ export default function BookingSuccess() {
       // Create booking object
       const booking: StoredBooking = {
         id: `booking_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        userId: user?.id,
+        userEmail: user?.email,
+        userName: user ? `${user.firstName} ${user.lastName}` : undefined,
         businessName: businessConfig.name,
         businessImage: businessConfig.photos[0]?.url || "/lovable-uploads/b7ca91c6-9179-4f11-b0d0-ebb16958a58d.png",
         businessAddress: businessConfig.address,

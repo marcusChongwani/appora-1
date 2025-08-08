@@ -1,5 +1,8 @@
 export interface StoredBooking {
   id: string;
+  userId?: string;
+  userEmail?: string;
+  userName?: string;
   businessName: string;
   businessImage: string;
   businessAddress: string;

@@ -5,22 +5,56 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { HomeNavigation } from "@/components/HomeNavigation";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function Profile() {
   const navigate = useNavigate();
+  const { user, isAuthenticated, setShowAuthDrawer, logout } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
-    firstName: "MARCUS",
-    lastName: "THE OFFICIAL",
-    mobile: "96 2810889",
-    email: "marcustheofficial@gmail.com",
+    firstName: user?.firstName || "",
+    lastName: user?.lastName || "",
+    mobile: user?.phone || "",
+    email: user?.email || "",
     day: "",
     month: "",
     year: "",
     gender: ""
   });
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setShowAuthDrawer(true);
+    } else if (user) {
+      setFormData({
+        firstName: user.firstName,
+        lastName: user.lastName,
+        mobile: user.phone,
+        email: user.email,
+        day: "",
+        month: "",
+        year: "",
+        gender: ""
+      });
+    }
+  }, [isAuthenticated, user, setShowAuthDrawer]);
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-background pb-20 flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-xl font-semibold mb-2">Please log in</h2>
+          <p className="text-muted-foreground mb-4">You need to log in to view your profile</p>
+          <Button onClick={() => setShowAuthDrawer(true)}>
+            Log in
+          </Button>
+        </div>
+        <HomeNavigation />
+      </div>
+    );
+  }
 
   const handleSave = () => {
     setIsEditing(false);
@@ -142,8 +176,16 @@ export default function Profile() {
             </div>
           </div>
 
-          <Button onClick={handleSave} className="w-full bg-foreground text-background hover:bg-foreground/90">
+            <Button onClick={handleSave} className="w-full bg-foreground text-background hover:bg-foreground/90">
             Save
+          </Button>
+          
+          <Button 
+            onClick={logout} 
+            variant="outline" 
+            className="w-full mt-4"
+          >
+            Log out
           </Button>
         </div>
 
@@ -214,11 +256,21 @@ export default function Profile() {
               <div className="text-sm font-medium text-muted-foreground mb-1">Gender</div>
               <div className="text-foreground">-</div>
             </div>
+            </div>
+          </Card>
+          
+          <div className="mt-6">
+            <Button 
+              onClick={logout} 
+              variant="outline" 
+              className="w-full"
+            >
+              Log out
+            </Button>
           </div>
-        </Card>
-      </div>
+        </div>
 
-      <HomeNavigation />
-    </div>
-  );
-}
+        <HomeNavigation />
+      </div>
+    );
+  }
